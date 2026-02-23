@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Jemminah</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Georgia', serif;
+  background: linear-gradient(to bottom, #000000, #1a1a2e);
+  color: white;
+  text-align: center;
+  overflow-x: hidden;
+}
+
+/* INTRO SCREEN */
+.intro {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background: black;
+  animation: fadeIn 2s ease-in-out;
+}
+
+.intro h1 {
+  font-size: 40px;
+  letter-spacing: 3px;
+}
+
+.begin-btn {
+  padding: 15px 30px;
+  font-size: 18px;
+  border: none;
+  background: #a6192e;
+  color: white;
+  border-radius: 5px;
+  cursor: pointer;
+  margin-top: 25px;
+}
+
+/* CONTENT */
+.content {
+  display: none;
+  max-width: 750px;
+  margin: auto;
+  padding: 60px 20px;
+  line-height: 1.9;
+  font-size: 20px;
+}
+
+#typewriter {
+  white-space: pre-wrap;
+}
+
+.highlight {
+  font-size: 24px;
+  margin: 40px 0;
+}
+
+.question {
+  margin-top: 60px;
+  font-size: 30px;
+}
+
+.buttons {
+  margin-top: 30px;
+  position: relative;
+  height: 200px;
+}
+
+button {
+  padding: 12px 25px;
+  font-size: 18px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  margin: 10px;
+}
+
+#yes {
+  background-color: #2e8b57;
+  color: white;
+}
+
+#no {
+  background-color: #8b0000;
+  color: white;
+  position: absolute;
+}
+
+/* YES SCREEN */
+.yes-screen {
+  display: none;
+  height: 100vh;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  background: black;
+}
+
+.yes-screen h1 {
+  font-size: 40px;
+}
+
+/* ROSE PETALS */
+.petal {
+  position: fixed;
+  top: -10px;
+  width: 15px;
+  height: 15px;
+  background: pink;
+  opacity: 0.7;
+  border-radius: 50%;
+  animation: fall linear infinite;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(110vh);
+  }
+}
+
+@keyframes fadeIn {
+  from {opacity: 0;}
+  to {opacity: 1;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="intro">
+  <h1>Jemminah Alfred</h1>
+  <p>A Film by Tagano</p>
+  <button class="begin-btn" onclick="start()">Begin</button>
+</div>
+
+<div class="content" id="mainContent">
+  <div id="typewriter"></div>
+
+  <div class="question">
+    Will you be my girlfriend?
+  </div>
+
+  <div class="buttons">
+    <button id="yes" onclick="sayYes()">Yes 🤍</button>
+    <button id="no" onmouseover="moveNo()">No</button>
+  </div>
+</div>
+
+<div class="yes-screen" id="yesScreen">
+  <h1>Welcome to us.</h1>
+  <p>Jemminah Pope, you chose me.</p>
+  <p>(I’m acting surprised.)</p>
+</div>
+
+<!-- YouTube Embed for Best Part -->
+<iframe id="music" width="0" height="0"
+src="https://www.youtube.com/embed/8jAiy0s-GD0?enablejsapi=1"
+frameborder="0"></iframe>
+
+<script>
+const text = `July 1st, 2022.
+Back home.
+
+If someone told me the girl I met that day would become this important to me…
+I would’ve laughed.
+
+But it wasn’t random.
+
+We met.
+We became friends.
+Life separated us.
+
+And I thought that was it.
+
+But God really said, “You thought I was done?”
+
+January 12th, 2025.
+Different country. Different season. Same two people.
+
+Since that day?
+Not one day without talking.
+
+Somewhere between “wyd” and “go to sleep”…
+I fell for you.
+
+Not in a rushed way.
+Not in a pressured way.
+But in a calm, safe, this-feels-right way.
+
+You’re not just someone I talk to.
+You’re my person.
+
+And let’s be serious…
+You really think I’m this consistent for no reason?
+
+I want you, old sport.
+Officially.
+
+From July 1st, 2022
+To January 12th, 2025
+To every day since…`;
+
+let i = 0;
+function typeWriter() {
+  if (i < text.length) {
+    document.getElementById("typewriter").innerHTML += text.charAt(i);
+    i++;
+    setTimeout(typeWriter, 30);
+  }
+}
+
+function start() {
+  document.querySelector(".intro").style.display = "none";
+  document.getElementById("mainContent").style.display = "block";
+  typeWriter();
+}
+
+function sayYes() {
+  document.getElementById("mainContent").style.display = "none";
+  document.getElementById("yesScreen").style.display = "flex";
+  createPetals();
+}
+
+function moveNo() {
+  let button = document.getElementById("no");
+  let x = Math.random() * 300;
+  let y = Math.random() * 150;
+  button.style.left = x + "px";
+  button.style.top = y + "px";
+}
+
+function createPetals() {
+  for (let i = 0; i < 30; i++) {
+    let petal = document.createElement("div");
+    petal.classList.add("petal");
+    petal.style.left = Math.random() * 100 + "vw";
+    petal.style.animationDuration = (3 + Math.random() * 5) + "s";
+    document.body.appendChild(petal);
+  }
+}
+</script>
+
+</body>
+</html>
